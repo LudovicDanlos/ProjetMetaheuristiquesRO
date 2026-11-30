@@ -1,4 +1,4 @@
-from . import constructive, evaluation, feasibility, instance, local_search
+from . import constructive, evaluation, feasibility, instance, local_search, vns
 
 
 CHEMIN_INSTANCE = "data/airland2.dat"
@@ -19,12 +19,22 @@ def _resoudre_recherche_locale(data):
         data["avions"], data["separation"], solution_initiale
     )
 
+def _resoudre_vns(data):
+    solution_initiale = _resoudre_glouton(data)
+    if solution_initiale is None:
+        return None
+    return vns.vns(
+        data["avions"], data["separation"], solution_initiale,
+        k_max=5, max_iter=50, temps_max=60,
+    )
+
 
 # Ajouter un algorithme ici en fournissant une fonction qui prend data
 # et retourne (pistes, heures), ou None si aucune solution n'est trouvée.
 ALGORITHMES = {
     "1": ("Glouton", _resoudre_glouton),
     "2": ("Recherche locale", _resoudre_recherche_locale),
+    "3": ("VNS", _resoudre_vns),
 }
 
 

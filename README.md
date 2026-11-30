@@ -9,6 +9,7 @@ alp/                      Code fonctionnel du projet
   main.py                 Menu de sélection et exécution des algorithmes
   constructive.py         Construction gloutonne d'une solution initiale
   local_search.py         Recherche locale par déplacement d'un avion
+  vns.py                  Recherche à voisinage variable par déplacement de k avions
   instance.py             Lecture des instances au format OPL (.dat)
   feasibility.py          Vérification de la faisabilité d'une solution
   evaluation.py           Calcul du coût P1
@@ -44,7 +45,7 @@ python -m unittest discover -s test -v
 | ✅ | 3. Implémenter une procédure (ou une classe) qui permet de vérifier si une solution est réalisable ou non |
 | ✅ | 4. Implémenter une procédure/algo qui permet de construire une solution initiale (algo glouton) |
 | ✅ | 5. Implémenter une procédure/algo de Recherche Locale + récupérer résultats d’expérience |
-| ❌ | 6. Implémenter la procédure/algo VNS + récupérer résultats d’expérience |
+| ✅ | 6. Implémenter la procédure/algo VNS + récupérer résultats d’expérience |
 | ❌ | 7. Implémenter la procédure/algo TS + récupérer résultats d’expérience |
 | ❌ | 8. Faire le ptn de rapport (Description de l’implémentation des données et des algos, résultats de tests, analyses, conclusion etc) |
 | ❌ | 9. Festoyer |
