@@ -22,8 +22,3 @@ def cout_p1(avions, heures):
         cout += cminus * avance + cplus * retard
 
     return cout
-
-# TODO : retirer dans les reste du code et utiliser P1
-# Calcul du coût d'une solution (P2)
-def cout_p2(heures):
-    return max(heures.values())
