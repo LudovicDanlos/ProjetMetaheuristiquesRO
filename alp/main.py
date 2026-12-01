@@ -1,4 +1,4 @@
-from . import constructive, evaluation, feasibility, instance, local_search, vns
+from . import constructive, evaluation, feasibility, instance, local_search, vns, tabou_search
 
 
 CHEMIN_INSTANCE = "data/airland2.dat"
@@ -28,6 +28,15 @@ def _resoudre_vns(data):
         k_max=5, max_iter=50, temps_max=60,
     )
 
+def _resoudre_tabou(data):
+    solution_initiale = _resoudre_glouton(data)
+    if solution_initiale is None:
+        return None
+    return tabou_search.tabou(
+        data["avions"], data["separation"], solution_initiale,
+        max_iter=200, temps_max=60,
+    )
+
 
 # Ajouter un algorithme ici en fournissant une fonction qui prend data
 # et retourne (pistes, heures), ou None si aucune solution n'est trouvée.
@@ -35,6 +44,7 @@ ALGORITHMES = {
     "1": ("Glouton", _resoudre_glouton),
     "2": ("Recherche locale", _resoudre_recherche_locale),
     "3": ("VNS", _resoudre_vns),
+    "4": ("Tabou", _resoudre_tabou)
 }
 
 
