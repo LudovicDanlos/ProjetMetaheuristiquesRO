@@ -34,6 +34,10 @@ def _afficher_progression(terminees, total, description, terminee=False):
     sys.stdout.flush()
 
 
+def _avertir(message):
+    print(f"Attention : {message}", file=sys.stderr)
+
+
 def _executer_test(chemin_instance, identifiant_algorithme):
     data = instance.read_instance(chemin_instance)
     nom_algorithme, resoudre = main.ALGORITHMES[identifiant_algorithme]
@@ -81,27 +85,52 @@ def lancer_campagne(mode, chemin_csv, identifiant_algorithme=None,
     instances = sorted(DATA_DIR.glob("*.dat"))
     algorithmes = main.ALGORITHMES
 
+    if mode not in ("instances", "algorithmes"):
+        _avertir(
+            f"mode inconnu ({mode!r}), le mode 'instances' sera utilisé."
+        )
+        mode = "instances"
+
+    if not instances:
+        _avertir(f"Aucune instance .dat trouvée dans {DATA_DIR}.")
+
+    if not algorithmes:
+        _avertir("Aucun algorithme n'est configuré.")
+
     if mode == "instances":
         if identifiant_algorithme not in algorithmes:
-            raise ValueError("Un identifiant d'algorithme valide est requis.")
-        if not instances:
-            raise FileNotFoundError(f"Aucune instance .dat trouvée dans {DATA_DIR}")
+            identifiant_par_defaut = next(iter(algorithmes), None)
+            if identifiant_par_defaut is None:
+                _avertir("Aucune campagne ne peut être lancée sans algorithme.")
+            else:
+                _avertir(
+                    f"Algorithme inconnu ({identifiant_algorithme!r}), "
+                    f"'{identifiant_par_defaut}' sera utilisé."
+                )
+                identifiant_algorithme = identifiant_par_defaut
         essais = [
             (chemin, identifiant_algorithme) for chemin in instances
-        ]
+        ] if identifiant_algorithme in algorithmes else []
     elif mode == "algorithmes":
         chemins_par_nom = {chemin.name: chemin for chemin in instances}
         if nom_instance not in chemins_par_nom:
-            raise ValueError(
-                f"Instance inconnue : {nom_instance}. "
-                f"Instances disponibles : {', '.join(chemins_par_nom)}"
-            )
-        essais = [
-            (chemins_par_nom[nom_instance], identifiant)
-            for identifiant in algorithmes
-        ]
-    else:
-        raise ValueError("Le mode doit être 'instances' ou 'algorithmes'.")
+            instance_par_defaut = next(iter(chemins_par_nom), None)
+            if instance_par_defaut is None:
+                _avertir("Aucune campagne ne peut être lancée sans instance.")
+            else:
+                _avertir(
+                    f"Instance inconnue ({nom_instance!r}), "
+                    f"'{instance_par_defaut}' sera utilisée."
+                )
+                nom_instance = instance_par_defaut
+        essais = (
+            [
+                (chemins_par_nom[nom_instance], identifiant)
+                for identifiant in algorithmes
+            ]
+            if nom_instance in chemins_par_nom
+            else []
+        )
 
     resultats = []
     total = len(essais)
@@ -131,20 +160,17 @@ def main_cli():
     )
     parser.add_argument(
         "--mode",
-        required=True,
-        choices=("instances", "algorithmes"),
+        default="instances",
         help="'instances' : un algorithme sur toutes les instances ; "
         "'algorithmes' : tous les algorithmes sur une instance.",
     )
     parser.add_argument(
         "--algorithme",
-        choices=tuple(main.ALGORITHMES),
-        help="Identifiant d'algorithme (requis avec --mode instances).",
+        help="Identifiant d'algorithme ; le premier est utilisé par défaut.",
     )
     parser.add_argument(
         "--instance",
-        choices=tuple(chemin.name for chemin in sorted(DATA_DIR.glob("*.dat"))),
-        help="Nom d'instance (requis avec --mode algorithmes).",
+        help="Nom d'instance ; la première est utilisée par défaut.",
     )
     parser.add_argument(
         "--sortie",
@@ -153,11 +179,6 @@ def main_cli():
         help="Chemin du CSV de sortie (défaut : lab/resultats.csv).",
     )
     args = parser.parse_args()
-
-    if args.mode == "instances" and args.algorithme is None:
-        parser.error("--algorithme est requis avec --mode instances.")
-    if args.mode == "algorithmes" and args.instance is None:
-        parser.error("--instance est requis avec --mode algorithmes.")
 
     resultats = lancer_campagne(
         args.mode,

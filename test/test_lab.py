@@ -3,7 +3,7 @@ import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -82,6 +82,57 @@ class CampagneTests(unittest.TestCase):
         self.assertEqual(len(self._lire_csv()), 2)
         self.assertIn("100%", sortie_terminal.getvalue())
         self.assertIn("airland1.dat", sortie_terminal.getvalue())
+
+    def test_campagne_continue_et_enregistre_les_algorithmes_sans_solution(self):
+        for nom in ("airland1.dat", "airland2.dat"):
+            (self.data_dir / nom).touch()
+        algorithmes = {"4": ("Tabou", lambda data: None)}
+
+        with patch.object(run_tests, "DATA_DIR", self.data_dir), \
+                patch.object(run_tests.instance, "read_instance",
+                             return_value=self.data), \
+                patch.object(run_tests.main, "ALGORITHMES", algorithmes), \
+                redirect_stdout(io.StringIO()):
+            resultats = run_tests.lancer_campagne(
+                "instances", self.sortie, identifiant_algorithme="4"
+            )
+
+        self.assertEqual(len(resultats), 2)
+        for ligne in self._lire_csv():
+            self.assertEqual(ligne["solution"], "")
+            self.assertEqual(ligne["cout_p1"], "")
+            self.assertEqual(ligne["faisable"], "False")
+
+    def test_options_inconnues_utilisent_un_choix_par_defaut(self):
+        (self.data_dir / "airland1.dat").touch()
+        avertissements = io.StringIO()
+
+        with patch.object(run_tests, "DATA_DIR", self.data_dir), \
+                patch.object(run_tests.instance, "read_instance",
+                             return_value=self.data), \
+                patch.object(run_tests.main, "ALGORITHMES", self.algorithmes), \
+                redirect_stdout(io.StringIO()), \
+                redirect_stderr(avertissements):
+            resultats = run_tests.lancer_campagne(
+                "mode-inconnu",
+                self.sortie,
+                identifiant_algorithme="algo-inconnu",
+            )
+
+        self.assertEqual(len(resultats), 1)
+        self.assertEqual(resultats[0]["algorithme"], "Algorithme A")
+        self.assertIn("mode inconnu", avertissements.getvalue())
+        self.assertIn("Algorithme inconnu", avertissements.getvalue())
+
+    def test_aucune_instance_produit_un_csv_vide_sans_interrompre(self):
+        with patch.object(run_tests, "DATA_DIR", self.data_dir), \
+                redirect_stderr(io.StringIO()):
+            resultats = run_tests.lancer_campagne(
+                "instances", self.sortie, identifiant_algorithme="1"
+            )
+
+        self.assertEqual(resultats, [])
+        self.assertEqual(self._lire_csv(), [])
 
 
 if __name__ == "__main__":

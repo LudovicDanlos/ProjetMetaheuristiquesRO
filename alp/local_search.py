@@ -30,7 +30,8 @@ def recherche_locale(avions, separations, solution):
     Le voisinage comprend le déplacement d'un avion vers une autre position,
     sur sa piste actuelle ou sur une autre piste. À chaque itération, le
     meilleur voisin faisable de coût strictement inférieur est retenu.
-    Retourne une paire (pistes, heures), comme construire_solution.
+    Retourne une paire (pistes, heures), comme construire_solution, ou None
+    si la solution initiale n'est pas faisable.
     """
     pistes, heures_initiales = solution
     pistes = [list(piste) for piste in pistes]
@@ -43,7 +44,7 @@ def recherche_locale(avions, separations, solution):
     if not feasibility.verifier_faisabilite(
         avions, heures_initiales, affectations, separations, len(pistes)
     ):
-        raise ValueError("La recherche locale requiert une solution initiale faisable.")
+        return None
 
     heures = dict(heures_initiales)
     meilleur_cout = evaluation.cout_p1(avions, heures)

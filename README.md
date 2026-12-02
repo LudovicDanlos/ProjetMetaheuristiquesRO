@@ -59,6 +59,9 @@ scientifique) et reste convertible en flottant. La colonne `solution`
 contient la solution sous forme JSON (`pistes` et `heures`), ou reste vide si
 l'algorithme n'a trouvé aucune solution.
 Une barre de progression est affichée dans le terminal pendant la campagne.
+Si le mode ou une option est manquant ou inconnu, le lanceur avertit dans le
+terminal et utilise le premier choix disponible. S'il n'y a pas d'instance ou
+d'algorithme, il écrit tout de même un CSV vide (avec son en-tête).
 
 ## Progression
 

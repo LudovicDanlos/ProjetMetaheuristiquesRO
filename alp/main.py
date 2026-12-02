@@ -1,7 +1,7 @@
 from . import constructive, evaluation, feasibility, instance, local_search, vns, tabou_search
 
 
-CHEMIN_INSTANCE = "data/airland2.dat"
+CHEMIN_INSTANCE = "data/airland8.dat"
 
 
 def _resoudre_glouton(data):

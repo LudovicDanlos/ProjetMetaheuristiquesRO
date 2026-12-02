@@ -46,7 +46,7 @@ def shake(avions, separations, pistes, k, rng, max_essais=50):
 
 
 def vns(avions, separations, solution, k_max=5, max_iter=50, temps_max=None, seed=0, verbose=False):
-    """VNS de base. Retourne (pistes, heures), comme construire_solution.
+    """VNS de base. Retourne (pistes, heures), ou None si l'initiale est infaisable.
 
     solution  : solution initiale faisable (pistes, heures)
     k_max     : nombre de voisinages (k = 1..k_max déplacements dans le shake)
@@ -58,6 +58,8 @@ def vns(avions, separations, solution, k_max=5, max_iter=50, temps_max=None, see
 
     # On part d'un minimum local.
     x = local_search.recherche_locale(avions, separations, solution)
+    if x is None:
+        return None
     fx = evaluation.cout_p1(avions, x[1])
 
     for it in range(1, max_iter + 1):

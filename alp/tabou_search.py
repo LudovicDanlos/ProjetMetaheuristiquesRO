@@ -1,12 +1,13 @@
 import random
 import time
 
-from . import evaluation, local_search
+from . import evaluation, feasibility, local_search
 
 
 def tabou(avions, separations, solution, max_iter=200, tenure_min=5,
           tenure_max=10, temps_max=None, seed=0, verbose=False):
-    """Recherche tabou de base. Retourne (pistes, heures).
+    """Recherche tabou de base. Retourne (pistes, heures), ou None si l'initiale
+    est absente ou infaisable.
 
     solution   : solution initiale faisable (pistes, heures).
     max_iter   : nombre maximal d'itérations.
@@ -23,11 +24,29 @@ def tabou(avions, separations, solution, max_iter=200, tenure_min=5,
     minima locaux. Critère d'aspiration : un mouvement tabou est quand même
     accepté s'il donne une solution meilleure que la meilleure connue.
     """
+    if solution is None:
+        return None
+
+    pistes_initiales, heures_initiales = solution
+    affectations = {
+        avion: numero_piste
+        for numero_piste, piste in enumerate(pistes_initiales, start=1)
+        for avion in piste
+    }
+    if not feasibility.verifier_faisabilite(
+        avions,
+        heures_initiales,
+        affectations,
+        separations,
+        len(pistes_initiales),
+    ):
+        return None
+
     rng = random.Random(seed)
     debut = time.time()
 
-    pistes = [list(piste) for piste in solution[0]]
-    heures = dict(solution[1])
+    pistes = [list(piste) for piste in pistes_initiales]
+    heures = dict(heures_initiales)
     cout = evaluation.cout_p1(avions, heures)
 
     meilleur = ([list(p) for p in pistes], dict(heures))

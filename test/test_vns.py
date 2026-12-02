@@ -57,6 +57,15 @@ class VnsTests(unittest.TestCase):
                 k_max=2, max_iter=2, seed=0)
         self.assertEqual(self.initiale, copie)
 
+    def test_vns_retourne_none_si_la_solution_initiale_est_infaisable(self):
+        avions = {
+            1: {"E": 0, "T": 2, "L": 5, "cminus": 1, "cplus": 1}
+        }
+
+        solution = vns.vns(avions, {}, ([[1]], {1: 6}))
+
+        self.assertIsNone(solution)
+
 
 if __name__ == "__main__":
     unittest.main()

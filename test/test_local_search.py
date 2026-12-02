@@ -4,6 +4,17 @@ from alp import evaluation, feasibility, local_search
 
 
 class RechercheLocaleTests(unittest.TestCase):
+    def test_retourne_none_si_la_solution_initiale_est_infaisable(self):
+        avions = {
+            1: {"E": 0, "T": 2, "L": 5, "cminus": 1, "cplus": 1}
+        }
+
+        solution = local_search.recherche_locale(
+            avions, {}, ([[1]], {1: 6})
+        )
+
+        self.assertIsNone(solution)
+
     def test_deplace_un_avion_pour_reduire_le_cout_sans_modifier_l_entree(self):
         avions = {
             1: {"E": 0, "T": 10, "L": 20, "cminus": 1, "cplus": 1},
