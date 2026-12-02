@@ -14,6 +14,7 @@ alp/                      Code fonctionnel du projet
   feasibility.py          Vérification de la faisabilité d'une solution
   evaluation.py           Calcul du coût P1
 data/                     Instances ALP au format .dat
+lab/                      Lancement de campagnes et résultats CSV
 test/                     Tests automatisés
 ```
 
@@ -35,6 +36,29 @@ Depuis la racine du dépôt :
 ```bash
 python -m unittest discover -s test -v
 ```
+
+## Campagnes de tests
+
+Depuis la racine du dépôt, `lab/run_tests.py` propose deux modes :
+
+```bash
+# Lancer la recherche locale sur toutes les instances
+python -m lab.run_tests --mode instances --algorithme 2
+
+# Lancer tous les algorithmes sur airland1.dat
+python -m lab.run_tests --mode algorithmes --instance airland1.dat
+```
+
+Les identifiants d'algorithme sont ceux du menu (`1` : Glouton, `2` :
+Recherche locale, `3` : VNS, `4` : Tabou). Les résultats sont écrits par
+défaut dans `lab/resultats.csv`. Le chemin peut être remplacé avec
+`--sortie chemin/vers/resultats.csv`. Le CSV contient l'instance, l'algorithme,
+le coût P1, le temps d'exécution en secondes et la faisabilité de la solution.
+La colonne `temps_secondes` est écrite en décimal fixe (sans notation
+scientifique) et reste convertible en flottant. La colonne `solution`
+contient la solution sous forme JSON (`pistes` et `heures`), ou reste vide si
+l'algorithme n'a trouvé aucune solution.
+Une barre de progression est affichée dans le terminal pendant la campagne.
 
 ## Progression
 
