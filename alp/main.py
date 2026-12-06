@@ -1,3 +1,5 @@
+import argparse
+
 from . import constructive, evaluation, feasibility, instance, local_search, vns, tabou_search
 
 
@@ -60,11 +62,11 @@ def choisir_algorithme():
         print("Choix invalide. Veuillez sélectionner un numéro du menu.")
 
 
-def main():
+def main(nb_pistes=None):
     choix = choisir_algorithme()
     nom_algorithme, resoudre = ALGORITHMES[choix]
 
-    data = instance.read_instance(CHEMIN_INSTANCE)
+    data = instance.read_instance(CHEMIN_INSTANCE, nb_pistes=nb_pistes)
     solution = resoudre(data)
     if solution is None:
         raise SystemExit("Aucune solution faisable n'a été trouvée.")
@@ -92,5 +94,19 @@ def main():
         print(f"Piste {numero_piste}: {piste}")
 
 
+def main_cli():
+    parser = argparse.ArgumentParser(
+        description="Lance un algorithme ALP sur l'instance configurée."
+    )
+    parser.add_argument(
+        "-m", "--m", "--nb-pistes",
+        dest="nb_pistes",
+        type=int,
+        help="Remplace le nombre de pistes indiqué dans l'instance.",
+    )
+    args = parser.parse_args()
+    main(nb_pistes=args.nb_pistes)
+
+
 if __name__ == "__main__":
-    main()
+    main_cli()

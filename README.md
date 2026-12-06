@@ -28,6 +28,8 @@ python -m alp.main
 
 Le menu propose l'algorithme glouton ou la recherche locale. Cette dernière
 utilise la solution gloutonne comme point de départ.
+Le nombre de pistes (`m`) défini dans l'instance peut être remplacé avec
+`--nb-pistes` (ou `-m`), par exemple `python -m alp.main --nb-pistes 3`.
 
 ## Tests
 
@@ -49,6 +51,10 @@ python -m lab.run_tests --mode instances --algorithme 2
 python -m lab.run_tests --mode algorithmes --instance airland1.dat
 ```
 
+Le nombre de pistes des instances peut être remplacé pour toute la campagne
+avec `--nb-pistes` (ou `-m`), par exemple
+`python -m lab.run_tests --mode instances --algorithme 2 --nb-pistes 3`.
+
 Les identifiants d'algorithme sont ceux du menu (`1` : Glouton, `2` :
 Recherche locale, `3` : VNS, `4` : Tabou). Les résultats sont écrits par
 défaut dans `lab/resultats.csv`. Le chemin peut être remplacé avec
@@ -63,6 +69,12 @@ Si le mode ou une option est manquant ou inconnu, le lanceur avertit dans le
 terminal et utilise le premier choix disponible. S'il n'y a pas d'instance ou
 d'algorithme, il écrit tout de même un CSV vide (avec son en-tête).
 
+Pour lancer tous les algorithmes sur toutes les instances successivement avec
+`m=1`, `m=2` et `m=3`, exécuter `bash run_all.sh`. Le script produit
+`lab/resultats_tous_m1.csv`, `lab/resultats_tous_m2.csv` et
+`lab/resultats_tous_m3.csv`. Un chemin de base différent peut être fourni,
+par exemple `bash run_all.sh lab/campagne.csv`.
+
 ## Progression
 
 | État | Étape |
@@ -73,7 +85,7 @@ d'algorithme, il écrit tout de même un CSV vide (avec son en-tête).
 | ✅ | 4. Implémenter une procédure/algo qui permet de construire une solution initiale (algo glouton) |
 | ✅ | 5. Implémenter une procédure/algo de Recherche Locale + récupérer résultats d’expérience |
 | ✅ | 6. Implémenter la procédure/algo VNS + récupérer résultats d’expérience |
-| ❌ | 7. Implémenter la procédure/algo TS + récupérer résultats d’expérience |
+| ✅ | 7. Implémenter la procédure/algo TS + récupérer résultats d’expérience |
 | ❌ | 8. Faire le ptn de rapport (Description de l’implémentation des données et des algos, résultats de tests, analyses, conclusion etc) |
 | ❌ | 9. Festoyer |
 

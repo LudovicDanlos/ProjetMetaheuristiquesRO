@@ -1,6 +1,6 @@
 import re
 
-def read_instance(filename) -> dict:
+def read_instance(filename, nb_pistes=None) -> dict:
     """Charge une instance 'airland' au format OPL (.dat).
 
     Returns :
@@ -36,7 +36,9 @@ def read_instance(filename) -> dict:
         return [[float(x) for x in row.split(',') if x.strip()] for row in rows]
 
     p = get_scalar('p')
-    m = get_scalar('m')
+    m = get_scalar('m') if nb_pistes is None else nb_pistes
+    if m < 1:
+        raise ValueError("Le nombre de pistes doit être supérieur à zéro")
     E = get_vector('E')
     T = get_vector('T')
     L = get_vector('L')

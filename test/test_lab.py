@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -82,6 +83,40 @@ class CampagneTests(unittest.TestCase):
         self.assertEqual(len(self._lire_csv()), 2)
         self.assertIn("100%", sortie_terminal.getvalue())
         self.assertIn("airland1.dat", sortie_terminal.getvalue())
+
+    def test_campagne_transmet_le_nombre_de_pistes_surcharge(self):
+        chemin_instance = self.data_dir / "airland1.dat"
+        chemin_instance.touch()
+
+        with patch.object(run_tests, "DATA_DIR", self.data_dir), \
+                patch.object(run_tests.instance, "read_instance",
+                             return_value=self.data) as lire_instance, \
+                patch.object(run_tests.main, "ALGORITHMES", self.algorithmes), \
+                redirect_stdout(io.StringIO()):
+            run_tests.lancer_campagne(
+                "instances",
+                self.sortie,
+                identifiant_algorithme="1",
+                nb_pistes=3,
+            )
+
+        lire_instance.assert_called_once_with(
+            chemin_instance, nb_pistes=3
+        )
+
+    def test_cli_accepte_alias_m(self):
+        with patch.object(
+            sys, "argv",
+            [
+                "lab.run_tests",
+                "--mode", "instances",
+                "--m", "3",
+                "--sortie", str(self.sortie),
+            ],
+        ), patch.object(run_tests, "lancer_campagne", return_value=[]) as lancer:
+            run_tests.main_cli()
+
+        self.assertEqual(lancer.call_args.kwargs["nb_pistes"], 3)
 
     def test_campagne_continue_et_enregistre_les_algorithmes_sans_solution(self):
         for nom in ("airland1.dat", "airland2.dat"):

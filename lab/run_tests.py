@@ -38,8 +38,8 @@ def _avertir(message):
     print(f"Attention : {message}", file=sys.stderr)
 
 
-def _executer_test(chemin_instance, identifiant_algorithme):
-    data = instance.read_instance(chemin_instance)
+def _executer_test(chemin_instance, identifiant_algorithme, nb_pistes=None):
+    data = instance.read_instance(chemin_instance, nb_pistes=nb_pistes)
     nom_algorithme, resoudre = main.ALGORITHMES[identifiant_algorithme]
 
     debut = time.perf_counter()
@@ -81,7 +81,7 @@ def _executer_test(chemin_instance, identifiant_algorithme):
 
 
 def lancer_campagne(mode, chemin_csv, identifiant_algorithme=None,
-                    nom_instance=None):
+                    nom_instance=None, nb_pistes=None):
     instances = sorted(DATA_DIR.glob("*.dat"))
     algorithmes = main.ALGORITHMES
 
@@ -138,7 +138,7 @@ def lancer_campagne(mode, chemin_csv, identifiant_algorithme=None,
         nom_algorithme = algorithmes[identifiant][0]
         description = f"{nom_algorithme} sur {chemin.name}"
         _afficher_progression(numero - 1, total, description)
-        resultats.append(_executer_test(chemin, identifiant))
+        resultats.append(_executer_test(chemin, identifiant, nb_pistes))
         _afficher_progression(numero, total, description, terminee=True)
 
     chemin_csv = Path(chemin_csv)
@@ -173,6 +173,12 @@ def main_cli():
         help="Nom d'instance ; la première est utilisée par défaut.",
     )
     parser.add_argument(
+        "-m", "--m", "--nb-pistes",
+        dest="nb_pistes",
+        type=int,
+        help="Remplace le nombre de pistes indiqué dans chaque instance.",
+    )
+    parser.add_argument(
         "--sortie",
         type=Path,
         default=Path(__file__).resolve().parent / "resultats.csv",
@@ -185,6 +191,7 @@ def main_cli():
         args.sortie,
         identifiant_algorithme=args.algorithme,
         nom_instance=args.instance,
+        nb_pistes=args.nb_pistes,
     )
     print(f"{len(resultats)} test(s) enregistré(s) dans {args.sortie}")
 
