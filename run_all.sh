@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
-sortie="${1:-lab/resultats_tous.csv}"
+sortie="${1:-lab/new_resultats_tous.csv}"
 sortie_dir="$(dirname "$sortie")"
 sortie_nom="$(basename "$sortie")"
 mkdir -p "$sortie_dir"
@@ -16,7 +16,7 @@ if ((${#instances[@]} == 0)); then
   exit 1
 fi
 
-for m in 1 2 3; do
+for m in 3 4; do
   if [[ "$sortie_nom" == *.* ]]; then
     sortie_m="$sortie_dir/${sortie_nom%.*}_m${m}.${sortie_nom##*.}"
   else
