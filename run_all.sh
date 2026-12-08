@@ -16,7 +16,7 @@ if ((${#instances[@]} == 0)); then
   exit 1
 fi
 
-for m in 3 4; do
+for m in 1 2 3; do
   if [[ "$sortie_nom" == *.* ]]; then
     sortie_m="$sortie_dir/${sortie_nom%.*}_m${m}.${sortie_nom##*.}"
   else
@@ -26,6 +26,9 @@ for m in 3 4; do
 
   for i in "${!instances[@]}"; do
     instance="$(basename "${instances[$i]}")"
+    # lab.run_tests ajoute à la fin du fichier : on vide le fichier temporaire
+    # pour ne pas recopier les résultats des instances précédentes.
+    : > "$temp"
     python3 -m lab.run_tests \
       --mode algorithmes \
       --instance "$instance" \

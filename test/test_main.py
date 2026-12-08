@@ -61,7 +61,19 @@ class NombrePistesTests(unittest.TestCase):
                 patch.object(main, "main") as lancer:
             main.main_cli()
 
-        lancer.assert_called_once_with(nb_pistes=3)
+        lancer.assert_called_once_with(
+            nb_pistes=3, chemin_instance=main.CHEMIN_INSTANCE
+        )
+
+    def test_cli_accepte_une_instance(self):
+        with patch.object(sys, "argv",
+                          ["alp.main", "--instance", "data/airland8.dat"]), \
+                patch.object(main, "main") as lancer:
+            main.main_cli()
+
+        lancer.assert_called_once_with(
+            nb_pistes=None, chemin_instance="data/airland8.dat"
+        )
 
 
 if __name__ == "__main__":

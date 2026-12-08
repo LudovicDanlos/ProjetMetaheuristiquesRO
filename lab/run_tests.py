@@ -43,9 +43,10 @@ def _executer_test(chemin_instance, identifiant_algorithme, nb_pistes=None):
     data = instance.read_instance(chemin_instance, nb_pistes=nb_pistes)
     nom_algorithme, resoudre = main.ALGORITHMES[identifiant_algorithme]
 
-    debut = time.perf_counter()
+    # Temps CPU (demandé par le sujet), et non temps réel.
+    debut = time.process_time()
     solution = resoudre(data)
-    duree = time.perf_counter() - debut
+    duree = time.process_time() - debut
 
     cout = ""
     solution_json = ""

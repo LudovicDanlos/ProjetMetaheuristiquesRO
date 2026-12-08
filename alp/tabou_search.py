@@ -1,7 +1,7 @@
 import random
 import time
 
-from . import evaluation, feasibility, local_search
+from . import feasibility, local_search
 
 
 def tabou(avions, separations, solution, max_iter=200, tenure_min=5,
@@ -44,61 +44,53 @@ def tabou(avions, separations, solution, max_iter=200, tenure_min=5,
 
     rng = random.Random(seed)
     debut = time.time()
+    fin = None if temps_max is None else debut + temps_max
 
     pistes = [list(piste) for piste in pistes_initiales]
-    heures = dict(heures_initiales)
-    cout = evaluation.cout_p1(avions, heures)
+    # Heures et coût de chaque piste : seules les pistes modifiées par un
+    # mouvement sont replanifiées (voir local_search._voisins).
+    heures_pistes, couts_pistes = local_search._initialiser(
+        avions, separations, pistes, heures_initiales
+    )
 
-    meilleur = ([list(p) for p in pistes], dict(heures))
-    meilleur_cout = cout
+    meilleur = ([list(p) for p in pistes],
+                local_search._fusionner(heures_pistes))
+    meilleur_cout = sum(couts_pistes)
 
     # avion -> numéro d'itération jusqu'à laquelle il est tabou
     tabou_jusqua = {}
 
     for it in range(1, max_iter + 1):
-        if temps_max is not None and time.time() - debut > temps_max:
+        if fin is not None and time.time() > fin:
             break
 
-        choix = None  # (cout, voisin, heures_voisin, avion_deplace)
+        choix = None  # (cout, avion_deplace, changements)
 
-        for piste_source, avions_source in enumerate(pistes):
-            for position_source, avion in enumerate(avions_source):
-                est_tabou = tabou_jusqua.get(avion, 0) >= it
+        for cout_voisin, avion, changements in local_search._voisins(
+            avions, separations, pistes, heures_pistes, couts_pistes, fin
+        ):
+            # Mouvement tabou : accepté seulement par aspiration.
+            est_tabou = tabou_jusqua.get(avion, 0) >= it
+            if est_tabou and cout_voisin >= meilleur_cout - 1e-9:
+                continue
 
-                reduites = [list(p) for p in pistes]
-                reduites[piste_source].pop(position_source)
+            if choix is None or cout_voisin < choix[0]:
+                choix = (cout_voisin, avion, changements)
 
-                for piste_cible in range(len(pistes)):
-                    for position_cible in range(len(reduites[piste_cible]) + 1):
-                        voisin = [list(p) for p in reduites]
-                        voisin[piste_cible].insert(position_cible, avion)
-
-                        if voisin == pistes:
-                            continue
-
-                        heures_voisin = local_search._planifier_pistes(
-                            avions, separations, voisin
-                        )
-                        if heures_voisin is None:
-                            continue
-
-                        cout_voisin = evaluation.cout_p1(avions, heures_voisin)
-
-                        # Mouvement tabou : accepté seulement par aspiration.
-                        if est_tabou and cout_voisin >= meilleur_cout - 1e-9:
-                            continue
-
-                        if choix is None or cout_voisin < choix[0]:
-                            choix = (cout_voisin, voisin, heures_voisin, avion)
+        if fin is not None and time.time() > fin:
+            break  # voisinage parcouru en partie seulement : on s'arrête
 
         if choix is None:
             break  # aucun voisin faisable et autorisé
 
-        cout, pistes, heures, avion = choix
+        cout, avion, changements = choix
+        local_search._appliquer(avions, pistes, heures_pistes, couts_pistes,
+                                changements)
         tabou_jusqua[avion] = it + rng.randint(tenure_min, tenure_max)
 
         if cout < meilleur_cout - 1e-9:
-            meilleur = ([list(p) for p in pistes], dict(heures))
+            meilleur = ([list(p) for p in pistes],
+                        local_search._fusionner(heures_pistes))
             meilleur_cout = cout
             if verbose:
                 print(f"  iter {it:4d} : nouveau meilleur coût {cout:.1f}")

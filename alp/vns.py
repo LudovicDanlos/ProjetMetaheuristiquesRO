@@ -56,8 +56,18 @@ def vns(avions, separations, solution, k_max=5, max_iter=50, temps_max=None, see
     rng = random.Random(seed)
     debut = time.time()
 
+    def temps_restant():
+        # La limite s'applique aussi aux recherches locales internes, sinon
+        # une seule recherche locale peut dépasser temps_max sur les grandes
+        # instances.
+        if temps_max is None:
+            return None
+        return max(0.0, temps_max - (time.time() - debut))
+
     # On part d'un minimum local.
-    x = local_search.recherche_locale(avions, separations, solution)
+    x = local_search.recherche_locale(
+        avions, separations, solution, temps_max=temps_restant()
+    )
     if x is None:
         return None
     fx = evaluation.cout_p1(avions, x[1])
@@ -76,7 +86,8 @@ def vns(avions, separations, solution, k_max=5, max_iter=50, temps_max=None, see
 
             # 2) RECHERCHE LOCALE depuis la solution perturbée
             x2 = local_search.recherche_locale(
-                avions, separations, (pistes1, heures1)
+                avions, separations, (pistes1, heures1),
+                temps_max=temps_restant(),
             )
             if x2 is None:
                 k += 1

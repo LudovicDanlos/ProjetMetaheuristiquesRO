@@ -3,7 +3,8 @@ import argparse
 from . import constructive, evaluation, feasibility, instance, local_search, vns, tabou_search
 
 
-CHEMIN_INSTANCE = "data/airland8.dat"
+# Instance utilisée par défaut (modifiable avec --instance).
+CHEMIN_INSTANCE = "data/airland1.dat"
 
 
 def _resoudre_glouton(data):
@@ -62,11 +63,11 @@ def choisir_algorithme():
         print("Choix invalide. Veuillez sélectionner un numéro du menu.")
 
 
-def main(nb_pistes=None):
+def main(nb_pistes=None, chemin_instance=CHEMIN_INSTANCE):
     choix = choisir_algorithme()
     nom_algorithme, resoudre = ALGORITHMES[choix]
 
-    data = instance.read_instance(CHEMIN_INSTANCE, nb_pistes=nb_pistes)
+    data = instance.read_instance(chemin_instance, nb_pistes=nb_pistes)
     solution = resoudre(data)
     if solution is None:
         raise SystemExit("Aucune solution faisable n'a été trouvée.")
@@ -96,7 +97,7 @@ def main(nb_pistes=None):
 
 def main_cli():
     parser = argparse.ArgumentParser(
-        description="Lance un algorithme ALP sur l'instance configurée."
+        description="Lance un algorithme ALP sur une instance."
     )
     parser.add_argument(
         "-m", "--m", "--nb-pistes",
@@ -104,8 +105,14 @@ def main_cli():
         type=int,
         help="Remplace le nombre de pistes indiqué dans l'instance.",
     )
+    parser.add_argument(
+        "-i", "--instance",
+        dest="chemin_instance",
+        default=CHEMIN_INSTANCE,
+        help=f"Chemin du fichier .dat à résoudre (défaut : {CHEMIN_INSTANCE}).",
+    )
     args = parser.parse_args()
-    main(nb_pistes=args.nb_pistes)
+    main(nb_pistes=args.nb_pistes, chemin_instance=args.chemin_instance)
 
 
 if __name__ == "__main__":
