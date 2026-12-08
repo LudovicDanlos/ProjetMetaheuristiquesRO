@@ -58,8 +58,14 @@ avec `--nb-pistes` (ou `-m`), par exemple
 Les identifiants d'algorithme sont ceux du menu (`1` : Glouton, `2` :
 Recherche locale, `3` : VNS, `4` : Tabou). Les résultats sont écrits par
 défaut dans `lab/resultats.csv`. Le chemin peut être remplacé avec
-`--sortie chemin/vers/resultats.csv`. Le CSV contient l'instance, l'algorithme,
-le coût P1, le temps d'exécution en secondes et la faisabilité de la solution.
+`--sortie chemin/vers/resultats.csv`. Le CSV contient l'instance, le nombre de
+pistes utilisé (`nb_pistes`), l'algorithme, le coût P1, le temps d'exécution
+en secondes et la faisabilité de la solution. La colonne `nb_pistes` se trouve
+entre `instance` et `algorithme` et contient le nombre effectif de pistes,
+après application éventuelle de `--nb-pistes`. Les campagnes suivantes
+ajoutent leurs résultats à la fin du fichier sans répéter l'en-tête.
+Un fichier dont l'en-tête ne correspond pas au format attendu est refusé pour
+éviter de mélanger des colonnes incompatibles.
 La colonne `temps_secondes` est écrite en décimal fixe (sans notation
 scientifique) et reste convertible en flottant. La colonne `solution`
 contient la solution sous forme JSON (`pistes` et `heures`), ou reste vide si

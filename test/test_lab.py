@@ -80,17 +80,45 @@ class CampagneTests(unittest.TestCase):
             [ligne["algorithme"] for ligne in resultats],
             ["Algorithme A", "Algorithme B"],
         )
-        self.assertEqual(len(self._lire_csv()), 2)
+        lignes_csv = self._lire_csv()
+        self.assertEqual(len(lignes_csv), 2)
+        self.assertEqual(
+            list(lignes_csv[0])[:3],
+            ["instance", "nb_pistes", "algorithme"],
+        )
+        self.assertEqual(lignes_csv[0]["nb_pistes"], "1")
         self.assertIn("100%", sortie_terminal.getvalue())
         self.assertIn("airland1.dat", sortie_terminal.getvalue())
+
+    def test_campagne_ajoute_les_resultats_sans_repetition_entete(self):
+        (self.data_dir / "airland1.dat").touch()
+
+        with patch.object(run_tests, "DATA_DIR", self.data_dir), \
+                patch.object(run_tests.instance, "read_instance",
+                             return_value=self.data), \
+                patch.object(run_tests.main, "ALGORITHMES", self.algorithmes), \
+                redirect_stdout(io.StringIO()):
+            for _ in range(2):
+                run_tests.lancer_campagne(
+                    "algorithmes",
+                    self.sortie,
+                    nom_instance="airland1.dat",
+                )
+
+        with self.sortie.open(encoding="utf-8", newline="") as fichier:
+            lignes = list(csv.reader(fichier))
+
+        self.assertEqual(lignes.count(list(run_tests.CHAMPS_CSV)), 1)
+        self.assertEqual(len(lignes), 1 + 2 * len(self.algorithmes))
 
     def test_campagne_transmet_le_nombre_de_pistes_surcharge(self):
         chemin_instance = self.data_dir / "airland1.dat"
         chemin_instance.touch()
+        data_avec_trois_pistes = dict(self.data, nb_pistes=3)
 
         with patch.object(run_tests, "DATA_DIR", self.data_dir), \
                 patch.object(run_tests.instance, "read_instance",
-                             return_value=self.data) as lire_instance, \
+                             return_value=data_avec_trois_pistes) as lire_instance, \
                 patch.object(run_tests.main, "ALGORITHMES", self.algorithmes), \
                 redirect_stdout(io.StringIO()):
             run_tests.lancer_campagne(
@@ -103,6 +131,7 @@ class CampagneTests(unittest.TestCase):
         lire_instance.assert_called_once_with(
             chemin_instance, nb_pistes=3
         )
+        self.assertEqual(self._lire_csv()[0]["nb_pistes"], "3")
 
     def test_cli_accepte_alias_m(self):
         with patch.object(
@@ -137,6 +166,27 @@ class CampagneTests(unittest.TestCase):
             self.assertEqual(ligne["solution"], "")
             self.assertEqual(ligne["cout_p1"], "")
             self.assertEqual(ligne["faisable"], "False")
+
+    def test_campagne_refuse_un_entete_csv_incompatible(self):
+        self.sortie.write_text("instance,algorithme\n", encoding="utf-8")
+        (self.data_dir / "airland1.dat").touch()
+
+        with patch.object(run_tests, "DATA_DIR", self.data_dir), \
+                patch.object(run_tests.instance, "read_instance",
+                             return_value=self.data), \
+                patch.object(run_tests.main, "ALGORITHMES", self.algorithmes), \
+                redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(ValueError, "En-tête CSV incompatible"):
+            run_tests.lancer_campagne(
+                "algorithmes",
+                self.sortie,
+                nom_instance="airland1.dat",
+            )
+
+        self.assertEqual(
+            self.sortie.read_text(encoding="utf-8"),
+            "instance,algorithme\n",
+        )
 
     def test_options_inconnues_utilisent_un_choix_par_defaut(self):
         (self.data_dir / "airland1.dat").touch()

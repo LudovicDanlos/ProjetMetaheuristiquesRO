@@ -11,6 +11,7 @@ from alp import evaluation, feasibility, instance, main
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 CHAMPS_CSV = (
     "instance",
+    "nb_pistes",
     "algorithme",
     "cout_p1",
     "temps_secondes",
@@ -72,6 +73,7 @@ def _executer_test(chemin_instance, identifiant_algorithme, nb_pistes=None):
 
     return {
         "instance": chemin_instance.name,
+        "nb_pistes": data["nb_pistes"],
         "algorithme": nom_algorithme,
         "cout_p1": cout,
         "temps_secondes": float(duree),
@@ -143,9 +145,21 @@ def lancer_campagne(mode, chemin_csv, identifiant_algorithme=None,
 
     chemin_csv = Path(chemin_csv)
     chemin_csv.parent.mkdir(parents=True, exist_ok=True)
-    with chemin_csv.open("w", newline="", encoding="utf-8") as fichier:
+    with chemin_csv.open("a+", newline="", encoding="utf-8") as fichier:
+        fichier.seek(0)
+        entete_existante = next(csv.reader(fichier), None)
+        if (
+            entete_existante is not None
+            and tuple(entete_existante) != CHAMPS_CSV
+        ):
+            raise ValueError(
+                f"En-tête CSV incompatible dans {chemin_csv}."
+            )
+
+        fichier.seek(0, 2)
         writer = csv.DictWriter(fichier, fieldnames=CHAMPS_CSV)
-        writer.writeheader()
+        if entete_existante is None:
+            writer.writeheader()
         for resultat in resultats:
             ligne = dict(resultat)
             ligne["temps_secondes"] = f"{resultat['temps_secondes']:.15f}"

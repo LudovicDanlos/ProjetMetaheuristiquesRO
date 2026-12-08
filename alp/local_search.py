@@ -9,8 +9,7 @@ def _planifier_pistes(avions, separations, pistes):
         for position, avion in enumerate(piste):
             heure = avions[avion]["E"]
 
-            if position > 0:
-                precedent = piste[position - 1]
+            for precedent in piste[:position]:
                 heure = max(
                     heure,
                     heures[precedent] + separations[(precedent, avion)],

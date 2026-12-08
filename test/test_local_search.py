@@ -4,6 +4,22 @@ from alp import evaluation, feasibility, local_search
 
 
 class RechercheLocaleTests(unittest.TestCase):
+    def test_planifie_en_respectant_les_separations_non_adjacentes(self):
+        avions = {
+            avion: {"E": 0, "T": 0, "L": 20, "cminus": 1, "cplus": 1}
+            for avion in (1, 2, 3)
+        }
+        separations = {
+            (i, j): 1 for i in avions for j in avions if i != j
+        }
+        separations[(1, 3)] = 10
+
+        heures = local_search._planifier_pistes(
+            avions, separations, [[1, 2, 3]]
+        )
+
+        self.assertEqual(heures, {1: 0, 2: 1, 3: 10})
+
     def test_retourne_none_si_la_solution_initiale_est_infaisable(self):
         avions = {
             1: {"E": 0, "T": 2, "L": 5, "cminus": 1, "cplus": 1}

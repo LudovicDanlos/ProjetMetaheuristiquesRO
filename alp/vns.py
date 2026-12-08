@@ -78,6 +78,9 @@ def vns(avions, separations, solution, k_max=5, max_iter=50, temps_max=None, see
             x2 = local_search.recherche_locale(
                 avions, separations, (pistes1, heures1)
             )
+            if x2 is None:
+                k += 1
+                continue
             f2 = evaluation.cout_p1(avions, x2[1])
 
             # 3) CHANGEMENT DE VOISINAGE
