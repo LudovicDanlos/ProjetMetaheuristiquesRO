@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
-sortie="${1:-lab/new_resultats_tous.csv}"
+sortie="${1:-lab/resultats_tous.csv}"
 sortie_dir="$(dirname "$sortie")"
 sortie_nom="$(basename "$sortie")"
 mkdir -p "$sortie_dir"
