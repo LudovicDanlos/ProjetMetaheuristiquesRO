@@ -94,6 +94,25 @@ Pour lancer tous les algorithmes sur toutes les instances successivement avec
 `lab/resultats_tous_m3.csv`. Un chemin de base différent peut être fourni,
 par exemple `bash run_all.sh lab/campagne.csv`.
 
+## Comparaison avec CPLEX
+
+`lab/CPLEX_result.csv` contient les solutions CPLEX du problème 1 (projet de
+S8) au même format que les campagnes (`algorithme` = `CPLEX`). Une ligne sans
+coût signifie que CPLEX n'a pas trouvé de solution. Pour airland2 avec 2
+pistes, le fichier de solution du S8 contenait en réalité la solution du
+problème 2, la ligne est donc laissée vide.
+
+```bash
+python -m lab.compare_CPLEX lab/resultats.csv
+python -m lab.compare_CPLEX lab/resultats.csv --sortie lab/comparaison.csv
+```
+
+Pour chaque instance, nombre de pistes et algorithme, le script indique si le
+coût P1 est identique, meilleur ou moins bon que celui de CPLEX (écart absolu
+et en %), si la solution est la même (mêmes heures et même ordre sur chaque
+piste, au numéro de piste près), le nombre d'avions atterrissant à la même
+heure, les temps d'exécution et la faisabilité, puis un bilan par algorithme.
+
 ## Progression
 
 | État | Étape |
