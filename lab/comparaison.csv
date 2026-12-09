@@ -1,0 +1,157 @@
+instance,nb_pistes,algorithme,cout_p1,cout_cplex,statut_cout,ecart,ecart_pct,statut_solution,heures_egales,nb_avions,temps,temps_cplex,faisable,faisable_cplex
+airland1.dat,1,Glouton,1210.0,700.0,moins bon,510.0,72.85714285714285,meme ordre,3,10,3.6028e-05,1.82,True,True
+airland1.dat,1,Recherche locale,700.0,700.0,identique,0.0,0.0,identique,10,10,0.009731205,1.82,True,True
+airland1.dat,1,VNS,700.0,700.0,identique,0.0,0.0,identique,10,10,8.381787085000001,1.82,True,True
+airland1.dat,1,Tabou,700.0,700.0,identique,0.0,0.0,identique,10,10,0.979034680000002,1.82,True,True
+airland1.dat,2,Glouton,120.0,90.0,moins bon,30.0,33.33333333333333,differente,7,10,9.2541e-05,2.24,True,True
+airland1.dat,2,Recherche locale,90.0,90.0,identique,0.0,0.0,memes heures,10,10,0.006722883,2.24,True,True
+airland1.dat,2,VNS,90.0,90.0,identique,0.0,0.0,memes heures,10,10,4.50407059,2.24,True,True
+airland1.dat,2,Tabou,90.0,90.0,identique,0.0,0.0,memes heures,10,10,0.48965655,2.24,True,True
+airland1.dat,3,Glouton,0.0,0.0,identique,0.0,0.0,memes heures,10,10,8.4832e-05,0.27,True,True
+airland1.dat,3,Recherche locale,0.0,0.0,identique,0.0,0.0,memes heures,10,10,0.003668196,0.27,True,True
+airland1.dat,3,VNS,0.0,0.0,identique,0.0,0.0,memes heures,10,10,3.205851058,0.27,True,True
+airland1.dat,3,Tabou,0.0,0.0,identique,0.0,0.0,memes heures,10,10,0.390586623,0.27,True,True
+airland2.dat,1,Glouton,2030.0,1480.0,moins bon,550.0,37.16216216216216,differente,2,15,5.1304e-05,1.3,True,True
+airland2.dat,1,Recherche locale,1480.0,1480.0,identique,0.0,0.0,differente,11,15,0.058648402,1.3,True,True
+airland2.dat,1,VNS,1480.0,1480.0,identique,0.0,0.0,differente,11,15,27.276640575,1.3,True,True
+airland2.dat,1,Tabou,1480.0,1480.0,identique,0.0,0.0,differente,11,15,5.768114559000001,1.3,True,True
+airland2.dat,2,Glouton,210.0,,pas de CPLEX,,,-,,,6.807e-05,,True,False
+airland2.dat,2,Recherche locale,210.0,,pas de CPLEX,,,-,,,0.014014742,,True,False
+airland2.dat,2,VNS,210.0,,pas de CPLEX,,,-,,,13.565319143999998,,True,False
+airland2.dat,2,Tabou,210.0,,pas de CPLEX,,,-,,,2.421936221999998,,True,False
+airland2.dat,3,Glouton,0.0,0.0,identique,0.0,0.0,memes heures,15,15,0.000114442,0.27,True,True
+airland2.dat,3,Recherche locale,0.0,0.0,identique,0.0,0.0,memes heures,15,15,0.012635416,0.27,True,True
+airland2.dat,3,VNS,0.0,0.0,identique,0.0,0.0,memes heures,15,15,11.388879379,0.27,True,True
+airland2.dat,3,Tabou,0.0,0.0,identique,0.0,0.0,memes heures,15,15,1.900053306,0.27,True,True
+airland3.dat,1,Glouton,2870.0,820.0,moins bon,2050.0,250.0,differente,9,20,0.000139064,0.44,True,True
+airland3.dat,1,Recherche locale,820.0,820.0,identique,0.0,0.0,meme ordre,18,20,0.123663666,0.44,True,True
+airland3.dat,1,VNS,820.0,820.0,identique,0.0,0.0,meme ordre,18,20,59.943171588,0.44,True,True
+airland3.dat,1,Tabou,820.0,820.0,identique,0.0,0.0,meme ordre,18,20,13.652731416000002,0.44,True,True
+airland3.dat,2,Glouton,60.0,60.0,identique,0.0,0.0,memes heures,20,20,8.2682e-05,1.4,True,True
+airland3.dat,2,Recherche locale,60.0,60.0,identique,0.0,0.0,memes heures,20,20,0.032801985,1.4,True,True
+airland3.dat,2,VNS,60.0,60.0,identique,0.0,0.0,memes heures,20,20,37.45523876,1.4,True,True
+airland3.dat,2,Tabou,60.0,60.0,identique,0.0,0.0,memes heures,20,20,6.205254093000001,1.4,True,True
+airland3.dat,3,Glouton,0.0,0.0,identique,0.0,0.0,memes heures,20,20,0.000169182,0.47,True,True
+airland3.dat,3,Recherche locale,0.0,0.0,identique,0.0,0.0,memes heures,20,20,0.032367011,0.47,True,True
+airland3.dat,3,VNS,0.0,0.0,identique,0.0,0.0,memes heures,20,20,27.046596102000002,0.47,True,True
+airland3.dat,3,Tabou,0.0,0.0,identique,0.0,0.0,memes heures,20,20,4.014780609999999,0.47,True,True
+airland4.dat,1,Glouton,4480.0,2520.0,moins bon,1960.0,77.77777777777779,meme ordre,5,20,0.000103113,2.18,True,True
+airland4.dat,1,Recherche locale,2520.0,2520.0,identique,0.0,0.0,identique,20,20,0.084922245,2.18,True,True
+airland4.dat,1,VNS,2520.0,2520.0,identique,0.0,0.0,identique,20,20,59.983002471999995,2.18,True,True
+airland4.dat,1,Tabou,2520.0,2520.0,identique,0.0,0.0,identique,20,20,17.498789273999996,2.18,True,True
+airland4.dat,2,Glouton,680.0,640.0,moins bon,40.0,6.25,differente,12,20,0.000121908,2.6,True,True
+airland4.dat,2,Recherche locale,640.0,640.0,identique,0.0,0.0,differente,13,20,0.037993354,2.6,True,True
+airland4.dat,2,VNS,640.0,640.0,identique,0.0,0.0,differente,13,20,37.451089108,2.6,True,True
+airland4.dat,2,Tabou,640.0,640.0,identique,0.0,0.0,differente,13,20,5.852506923,2.6,True,True
+airland4.dat,3,Glouton,130.0,130.0,identique,0.0,0.0,differente,16,20,0.000161822,2.05,True,True
+airland4.dat,3,Recherche locale,130.0,130.0,identique,0.0,0.0,differente,16,20,0.034811679,2.05,True,True
+airland4.dat,3,VNS,130.0,130.0,identique,0.0,0.0,differente,16,20,27.372399285,2.05,True,True
+airland4.dat,3,Tabou,130.0,130.0,identique,0.0,0.0,differente,16,20,4.404745350999999,2.05,True,True
+airland5.dat,1,Glouton,7120.0,3100.0,moins bon,4020.0,129.67741935483872,differente,5,20,7.1979e-05,5.44,True,True
+airland5.dat,1,Recherche locale,3100.0,3100.0,identique,0.0,0.0,differente,15,20,0.193663585,5.44,True,True
+airland5.dat,1,VNS,3100.0,3100.0,identique,0.0,0.0,differente,15,20,59.982892159,5.44,True,True
+airland5.dat,1,Tabou,3100.0,3100.0,identique,0.0,0.0,differente,15,20,20.145528972999998,5.44,True,True
+airland5.dat,2,Glouton,1220.0,650.0,moins bon,570.0,87.6923076923077,differente,11,20,8.2096e-05,6.7,True,True
+airland5.dat,2,Recherche locale,650.0,650.0,identique,0.0,0.0,differente,17,20,0.131667603,6.7,True,True
+airland5.dat,2,VNS,650.0,650.0,identique,0.0,0.0,differente,17,20,36.993898034,6.7,True,True
+airland5.dat,2,Tabou,650.0,650.0,identique,0.0,0.0,differente,17,20,6.416596487,6.7,True,True
+airland5.dat,3,Glouton,240.0,170.0,moins bon,70.0,41.17647058823529,differente,14,20,0.000176004,1.21,True,True
+airland5.dat,3,Recherche locale,170.0,170.0,identique,0.0,0.0,differente,16,20,0.052678713,1.21,True,True
+airland5.dat,3,VNS,170.0,170.0,identique,0.0,0.0,differente,16,20,24.084875312999998,1.21,True,True
+airland5.dat,3,Tabou,170.0,170.0,identique,0.0,0.0,differente,16,20,4.10685535,1.21,True,True
+airland6.dat,1,Glouton,24442.0,24442.0,identique,0.0,0.0,identique,30,30,0.000161317,0.19,True,True
+airland6.dat,1,Recherche locale,24442.0,24442.0,identique,0.0,0.0,identique,30,30,0.02094111,0.19,True,True
+airland6.dat,1,VNS,24442.0,24442.0,identique,0.0,0.0,identique,30,30,6.117196103,0.19,True,True
+airland6.dat,1,Tabou,24442.0,24442.0,identique,0.0,0.0,identique,30,30,0.025095484,0.19,True,True
+airland6.dat,2,Glouton,882.0,554.0,moins bon,328.0,59.205776173285194,differente,19,30,0.000163489,0.31,True,True
+airland6.dat,2,Recherche locale,833.0,554.0,moins bon,279.0,50.361010830324915,differente,23,30,0.072417859,0.31,True,True
+airland6.dat,2,VNS,554.0,554.0,identique,0.0,0.0,memes heures,30,30,15.762238137999999,0.31,True,True
+airland6.dat,2,Tabou,636.0,554.0,moins bon,82.0,14.801444043321299,differente,27,30,3.835717365999999,0.31,True,True
+airland6.dat,3,Glouton,0.0,0.0,identique,0.0,0.0,identique,30,30,0.000159621,0.6,True,True
+airland6.dat,3,Recherche locale,0.0,0.0,identique,0.0,0.0,identique,30,30,0.012338396,0.6,True,True
+airland6.dat,3,VNS,0.0,0.0,identique,0.0,0.0,identique,30,30,12.629344299,0.6,True,True
+airland6.dat,3,Tabou,0.0,0.0,identique,0.0,0.0,identique,30,30,2.952194614,0.6,True,True
+airland7.dat,1,Glouton,3974.0,1550.0,moins bon,2424.0,156.38709677419357,meme ordre,1,44,0.000283232,0.58,True,True
+airland7.dat,1,Recherche locale,1550.0,1550.0,identique,0.0,0.0,identique,44,44,0.119067685,0.58,True,True
+airland7.dat,1,VNS,1550.0,1550.0,identique,0.0,0.0,identique,44,44,58.851460687999996,0.58,True,True
+airland7.dat,1,Tabou,1550.0,1550.0,identique,0.0,0.0,identique,44,44,27.104574576000005,0.58,True,True
+airland7.dat,2,Glouton,0.0,0.0,identique,0.0,0.0,memes heures,44,44,0.000315654,0.73,True,True
+airland7.dat,2,Recherche locale,0.0,0.0,identique,0.0,0.0,memes heures,44,44,0.07441176,0.73,True,True
+airland7.dat,2,VNS,0.0,0.0,identique,0.0,0.0,memes heures,44,44,27.63287951,0.73,True,True
+airland7.dat,2,Tabou,0.0,0.0,identique,0.0,0.0,memes heures,44,44,10.977442223999997,0.73,True,True
+airland7.dat,3,Glouton,0.0,0.0,identique,0.0,0.0,memes heures,44,44,0.000335609,0.4,True,True
+airland7.dat,3,Recherche locale,0.0,0.0,identique,0.0,0.0,memes heures,44,44,0.079616674,0.4,True,True
+airland7.dat,3,VNS,0.0,0.0,identique,0.0,0.0,memes heures,44,44,20.787104509,0.4,True,True
+airland7.dat,3,Tabou,0.0,0.0,identique,0.0,0.0,memes heures,44,44,11.171313776999998,0.4,True,True
+airland8.dat,1,Glouton,4390.0,1950.0,moins bon,2440.0,125.12820512820512,differente,19,50,0.00033486,1.2,True,True
+airland8.dat,1,Recherche locale,1950.0,1950.0,identique,0.0,0.0,meme ordre,48,50,4.05588376,1.2,True,True
+airland8.dat,1,VNS,1950.0,1950.0,identique,0.0,0.0,meme ordre,48,50,60.009836461000006,1.2,True,True
+airland8.dat,1,Tabou,1950.0,1950.0,identique,0.0,0.0,meme ordre,48,50,59.98300073200001,1.2,True,True
+airland8.dat,2,Glouton,260.0,135.0,moins bon,125.0,92.5925925925926,differente,46,50,0.000369021,4.16,True,True
+airland8.dat,2,Recherche locale,135.0,135.0,identique,0.0,0.0,memes heures,50,50,0.506498715,4.16,True,True
+airland8.dat,2,VNS,135.0,135.0,identique,0.0,0.0,memes heures,50,50,59.981348364000006,4.16,True,True
+airland8.dat,2,Tabou,135.0,135.0,identique,0.0,0.0,memes heures,50,50,59.963541979,4.16,True,True
+airland8.dat,3,Glouton,0.0,0.0,identique,0.0,0.0,memes heures,50,50,0.000350885,0.7,True,True
+airland8.dat,3,Recherche locale,0.0,0.0,identique,0.0,0.0,memes heures,50,50,0.36276833,0.7,True,True
+airland8.dat,3,VNS,0.0,0.0,identique,0.0,0.0,memes heures,50,50,59.978762823,0.7,True,True
+airland8.dat,3,Tabou,0.0,0.0,identique,0.0,0.0,memes heures,50,50,59.989891821,0.7,True,True
+airland9.dat,1,Glouton,14265.890000000001,,pas de CPLEX,,,-,,,0.001171881,,True,False
+airland9.dat,1,Recherche locale,5752.13,,pas de CPLEX,,,-,,,39.867574535,,True,False
+airland9.dat,1,VNS,5752.13,,pas de CPLEX,,,-,,,60.015244417,,True,False
+airland9.dat,1,Tabou,5752.13,,pas de CPLEX,,,-,,,60.000094308,,True,False
+airland9.dat,2,Glouton,617.14,444.1000000000001,moins bon,173.0399999999999,38.964197252870946,differente,78,100,0.002663827,216.87,True,True
+airland9.dat,2,Recherche locale,472.08,444.1000000000001,moins bon,27.979999999999905,6.300382796667395,differente,96,100,4.85433223,216.87,True,True
+airland9.dat,2,VNS,472.08,444.1000000000001,moins bon,27.979999999999905,6.300382796667395,differente,96,100,59.98104644400001,216.87,True,True
+airland9.dat,2,Tabou,472.08,444.1000000000001,moins bon,27.979999999999905,6.300382796667395,differente,96,100,59.987247365,216.87,True,True
+airland9.dat,3,Glouton,89.08000000000001,75.75,moins bon,13.330000000000013,17.597359735973615,differente,98,100,0.001989812,9.88,True,True
+airland9.dat,3,Recherche locale,75.75,75.75,identique,0.0,0.0,memes heures,100,100,0.663364322,9.88,True,True
+airland9.dat,3,VNS,75.75,75.75,identique,0.0,0.0,memes heures,100,100,59.959111903,9.88,True,True
+airland9.dat,3,Tabou,75.75,75.75,identique,0.0,0.0,memes heures,100,100,59.978871928,9.88,True,True
+airland10.dat,1,Glouton,36372.060000000005,,pas de CPLEX,,,-,,,0.003463016,,True,False
+airland10.dat,1,Recherche locale,12334.760000000002,,pas de CPLEX,,,-,,,223.700590847,,True,False
+airland10.dat,1,VNS,14139.23,,pas de CPLEX,,,-,,,60.062185313000015,,True,False
+airland10.dat,1,Tabou,14449.119999999999,,pas de CPLEX,,,-,,,60.028025614,,True,False
+airland10.dat,2,Glouton,2115.48,,pas de CPLEX,,,-,,,0.006752832,,True,False
+airland10.dat,2,Recherche locale,1232.5,,pas de CPLEX,,,-,,,22.906426541,,True,False
+airland10.dat,2,VNS,1232.5,,pas de CPLEX,,,-,,,59.981185696,,True,False
+airland10.dat,2,Tabou,1232.5,,pas de CPLEX,,,-,,,59.993032927,,True,False
+airland10.dat,3,Glouton,250.92000000000002,,pas de CPLEX,,,-,,,0.003234802,,True,False
+airland10.dat,3,Recherche locale,205.20999999999998,,pas de CPLEX,,,-,,,5.773114297,,True,False
+airland10.dat,3,VNS,205.20999999999998,,pas de CPLEX,,,-,,,59.983884911000004,,True,False
+airland10.dat,3,Tabou,205.20999999999998,,pas de CPLEX,,,-,,,59.996446066000004,,True,False
+airland11.dat,1,Glouton,27558.350000000017,,pas de CPLEX,,,-,,,0.005846786,,True,False
+airland11.dat,1,Recherche locale,12503.920000000002,,pas de CPLEX,,,-,,,403.819800005,,True,False
+airland11.dat,1,VNS,13511.84,,pas de CPLEX,,,-,,,60.069162726,,True,False
+airland11.dat,1,Tabou,13651.56,,pas de CPLEX,,,-,,,60.06162271000005,,True,False
+airland11.dat,2,Glouton,2010.31,,pas de CPLEX,,,-,,,0.013151089,,True,False
+airland11.dat,2,Recherche locale,1445.3799999999994,,pas de CPLEX,,,-,,,26.171881942,,True,False
+airland11.dat,2,VNS,1445.3799999999994,,pas de CPLEX,,,-,,,59.99733752,,True,False
+airland11.dat,2,Tabou,1445.3799999999994,,pas de CPLEX,,,-,,,60.00427582900001,,True,False
+airland11.dat,3,Glouton,351.88999999999993,,pas de CPLEX,,,-,,,0.007258277,,True,False
+airland11.dat,3,Recherche locale,253.15000000000003,,pas de CPLEX,,,-,,,11.904106784000001,,True,False
+airland11.dat,3,VNS,253.15000000000003,,pas de CPLEX,,,-,,,59.99562332800001,,True,False
+airland11.dat,3,Tabou,253.15000000000003,,pas de CPLEX,,,-,,,59.99881716200001,,True,False
+airland12.dat,1,Glouton,37174.87,,pas de CPLEX,,,-,,,0.009951557,,True,False
+airland12.dat,1,Recherche locale,16362.979999999998,,pas de CPLEX,,,-,,,871.060880856,,True,False
+airland12.dat,1,VNS,19331.710000000003,,pas de CPLEX,,,-,,,60.10168063599997,,True,False
+airland12.dat,1,Tabou,19611.910000000003,,pas de CPLEX,,,-,,,60.02869433300009,,True,False
+airland12.dat,2,Glouton,2753.7,,pas de CPLEX,,,-,,,0.018504254,,True,False
+airland12.dat,2,Recherche locale,1802.7400000000002,,pas de CPLEX,,,-,,,65.012300396,,True,False
+airland12.dat,2,VNS,1802.7400000000002,,pas de CPLEX,,,-,,,60.00363421,,True,False
+airland12.dat,2,Tabou,1802.7400000000002,,pas de CPLEX,,,-,,,60.032387183,,True,False
+airland12.dat,3,Glouton,270.33,221.97000000000003,moins bon,48.35999999999996,21.786727936207573,differente,236,250,0.012884717,674.88,True,True
+airland12.dat,3,Recherche locale,241.72,221.97000000000003,moins bon,19.74999999999997,8.897598774609168,differente,242,250,7.454280847,674.88,True,True
+airland12.dat,3,VNS,241.72,221.97000000000003,moins bon,19.74999999999997,8.897598774609168,differente,242,250,60.035298588,674.88,True,True
+airland12.dat,3,Tabou,241.72,221.97000000000003,moins bon,19.74999999999997,8.897598774609168,differente,242,250,60.032474948,674.88,True,True
+airland13.dat,1,Glouton,86995.98999999996,,pas de CPLEX,,,-,,,0.077905275,,True,False
+airland13.dat,1,Recherche locale,37414.65,,pas de CPLEX,,,-,,,14468.391766684,,True,False
+airland13.dat,1,VNS,46721.24999999998,,pas de CPLEX,,,-,,,60.32533086699914,,True,False
+airland13.dat,1,Tabou,47116.729999999974,,pas de CPLEX,,,-,,,60.25636369200038,,True,False
+airland13.dat,2,Glouton,5597.660000000002,,pas de CPLEX,,,-,,,0.085209048,,True,False
+airland13.dat,2,Recherche locale,4172.129999999999,,pas de CPLEX,,,-,,,1311.875048485,,True,False
+airland13.dat,2,VNS,4526.110000000001,,pas de CPLEX,,,-,,,60.142784969000104,,True,False
+airland13.dat,2,Tabou,4561.54,,pas de CPLEX,,,-,,,60.15040783800009,,True,False
+airland13.dat,3,Glouton,782.04,,pas de CPLEX,,,-,,,0.077579632,,True,False
+airland13.dat,3,Recherche locale,677.3200000000002,,pas de CPLEX,,,-,,,231.17210750499999,,True,False
+airland13.dat,3,VNS,689.1500000000001,,pas de CPLEX,,,-,,,60.18116364900001,,True,False
+airland13.dat,3,Tabou,691.2700000000002,,pas de CPLEX,,,-,,,60.13458208499998,,True,False
