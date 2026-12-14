@@ -112,31 +112,3 @@ coût P1 est identique, meilleur ou moins bon que celui de CPLEX (écart absolu
 et en %), si la solution est la même (mêmes heures et même ordre sur chaque
 piste, au numéro de piste près), le nombre d'avions atterrissant à la même
 heure, les temps d'exécution et la faisabilité, puis un bilan par algorithme.
-
-## Progression
-
-| État | Étape |
-|---|---|
-| ✅ | 1. Formuler le problème (reprendre toute ou partie de la formulation de l’année dernière) |
-| ✅ | 2. Concevoir et implémenter la lecture et la représentation des données (classes, méthodes, attributs; etc) |
-| ✅ | 3. Implémenter une procédure (ou une classe) qui permet de vérifier si une solution est réalisable ou non |
-| ✅ | 4. Implémenter une procédure/algo qui permet de construire une solution initiale (algo glouton) |
-| ✅ | 5. Implémenter une procédure/algo de Recherche Locale + récupérer résultats d’expérience |
-| ✅ | 6. Implémenter la procédure/algo VNS + récupérer résultats d’expérience |
-| ✅ | 7. Implémenter la procédure/algo TS + récupérer résultats d’expérience |
-| ❌ | 8. Faire le ptn de rapport (Description de l’implémentation des données et des algos, résultats de tests, analyses, conclusion etc) |
-| ❌ | 9. Festoyer |
-
-Sur l'instance `airland1.dat`, la recherche locale réduit le coût P1 de 1210 à
-700 avec une piste, de 120 à 90 avec deux pistes, et le glouton atteint déjà 0
-avec trois pistes.
-
-Les CSV présents dans `lab/` ont été produits avant la correction du calcul
-des heures (avions posés à E au lieu de T) et du glouton (séparation vérifiée
-avec le seul dernier avion, d'où des solutions infaisables sur airland8) :
-leurs coûts sont faux et les campagnes sont à relancer.
-
-> ### Palette
-> ✅ ❌ ⏳
-
-### TODO
