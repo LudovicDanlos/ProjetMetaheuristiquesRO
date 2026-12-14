@@ -16,8 +16,12 @@ alp/                      Code fonctionnel du projet
   feasibility.py          Vérification de la faisabilité d'une solution
   evaluation.py           Calcul du coût P1
 data/                     Instances ALP au format .dat
-lab/                      Lancement de campagnes et résultats CSV
+lab/
+  run_tests.py            Lancement de campagnes de tests et génération de CSV
+  compare_CPLEX.py        Comparaison des résultats avec ceux de CPLEX
+  CPLEX_result.csv        Résultats CPLEX de référence
 test/                     Tests automatisés
+run_all.sh                Lancement de campagnes pour m=1, m=2 et m=3
 ```
 
 ## Exécution
